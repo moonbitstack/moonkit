@@ -8,6 +8,16 @@ println(@CHANGE-ME.greet("moonbit"))
 
 Run `moon run src/examples/tour` for the whole surface in one go.
 
+## Configuration priority
+
+1. Built-in preset `@CHANGE-ME.config`
+2. Record passed via `config=` (`Config::new(...)` or `{ ..@CHANGE-ME.config, prefix: "hi" }`)
+3. Flat optional override (`prefix?`)
+
+## Conformance
+
+`src/laws` carries `#proof_pure` invariants verified by `moon prove src/laws` in the parallel `conformance` CI job.
+
 ## Starting from this template
 
 1. `gh repo create moonbitstack/<name> --template moonbitstack/moonkit --public`

@@ -9,4 +9,5 @@
 #coverage.skip
 fn main {
   println(@CHANGE-ME.greet("moonbit"))
+  println(@CHANGE-ME.greet("moonbit", prefix="hi"))
 }
