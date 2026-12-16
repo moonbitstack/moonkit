@@ -4,14 +4,19 @@ package "moonbitstack/CHANGE-ME"
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moonknob",
 }
 
 // Values
 pub let config : Config
 
-pub fn greet(StringView, config? : Config, prefix? : String, formatter? : &Formatter) -> String
+#callsite(autofill(loc))
+pub fn greet(StringView, config? : Config, prefix? : String, formatter? : &Formatter, loc~ : SourceLoc) -> String
 
 pub fn greeting_length(Int32, Int32) -> Int32
+
+#callsite(autofill(loc))
+pub fn[R] with_session(config? : Config, (GreetSession) -> R raise, loc~ : SourceLoc) -> R raise
 
 // Errors
 
@@ -20,12 +25,23 @@ pub fn greeting_length(Int32, Int32) -> Int32
 pub(all) struct Config {
   prefix : String
 }
+#alias("_[_]")
+pub fn Config::get(Self, String) -> String?
 pub fn Config::new(prefix? : String) -> Self
+#callsite(autofill(loc))
+pub fn Config::resolve(config? : Self, prefix? : String, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 #derive(Default, Eq, @debug.Debug)
 pub(all) struct DefaultFormatter {
 }
 pub impl Formatter for DefaultFormatter
+
+pub struct GreetSession {
+  config : Config
+  mut closed : Bool
+}
+pub fn GreetSession::close(Self) -> Unit
+pub fn GreetSession::open(config? : Config) -> Self
 
 // Type aliases
 

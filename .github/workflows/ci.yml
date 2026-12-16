@@ -100,3 +100,40 @@ jobs:
 
       - name: moon prove
         run: moon update && moon prove src/laws
+
+  bench-size:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: install moonbit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+
+      - name: post install
+        run: |
+          moon version --all
+          moon update
+
+      - name: moon bench
+        run: moon bench --target native
+
+      - name: wasm release size gate
+        run: |
+          moon build --target wasm --release
+          moon build --target wasm-gc --release
+          for f in _build/wasm/release/build/examples/*/*.wasm _build/wasm/release/build/cmd/*/*.wasm _build/wasm-gc/release/build/examples/*/*.wasm _build/wasm-gc/release/build/cmd/*/*.wasm; do
+            [ -f "$f" ] || continue
+            size=$(wc -c < "$f")
+            echo "$f: $size bytes"
+            if [ "$size" -gt 65536 ]; then
+              echo "WASM size gate exceeded 65536 bytes: $f ($size)"
+              exit 1
+            fi
+          done

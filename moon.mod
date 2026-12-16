@@ -12,4 +12,8 @@ keywords = [ "moonbit", "CHANGE-ME" ]
 
 description = "One sentence saying what this is and what it is not."
 
+import {
+  "moonbitstack/moonknob@0.3.1",
+}
+
 source = "src"
