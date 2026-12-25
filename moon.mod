@@ -8,12 +8,12 @@ repository = "https://github.com/moonbitstack/CHANGE-ME"
 
 license = "Apache-2.0"
 
-keywords = [ "moonbit", "CHANGE-ME" ]
+keywords = [ "CHANGE-ME" ]
 
 description = "One sentence saying what this is and what it is not."
 
 import {
-  "moonbitstack/moonknob@0.3.1",
+  "moonbitstack/moonknob@0.4.0",
 }
 
 source = "src"
